@@ -1,0 +1,13 @@
+async function verifyPhoneOtp(phoneWithCode, otpCode) {
+  const { error } = await supabaseClient.auth.verifyOtp({
+    phone: phoneWithCode,
+    token: otpCode,
+    type: "phone_change",
+  });
+
+  if (error) {
+    alert("Galat OTP: " + error.message);
+  } else {
+    alert("Mobile number verified aur connect ho gaya!");
+  }
+}
