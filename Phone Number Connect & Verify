@@ -1,0 +1,12 @@
+async function connectPhoneSendOtp(phoneWithCode) {
+  // Example: "+919876543210"
+  const { error } = await supabaseClient.auth.updateUser({
+    phone: phoneWithCode,
+  });
+
+  if (error) {
+    alert("OTP bhejne mein error: " + error.message);
+  } else {
+    alert("Aapke mobile number par OTP bheja gaya hai!");
+  }
+}
